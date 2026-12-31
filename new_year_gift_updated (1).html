@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدية لك ❤️</title>
+<style>
+*{box-sizing:border-box}
+.falling-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20;display:none}
+.falling-layer.active{display:block}
+.fall-item{position:absolute;top:-12vh;animation:fall linear forwards;opacity:0;font-size:clamp(20px,4vw,34px);filter:drop-shadow(0 2px 5px #0005)}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}10%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(var(--spin));opacity:.9}}
+.firework{position:fixed;z-index:21;pointer-events:none;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 0 #ffd166;animation:burst 1.2s ease-out forwards}
+@keyframes burst{0%{box-shadow:0 0 0 0 #ffd166,0 0 0 0 #ff8fb1,0 0 0 0 #fff,0 0 0 0 #c7a6ff;opacity:1}100%{box-shadow:0 -85px 0 -2px #ffd166,60px -60px 0 -2px #ff8fb1,85px 0 0 -2px #fff,60px 60px 0 -2px #c7a6ff,0 85px 0 -2px #ffd166,-60px 60px 0 -2px #ff8fb1,-85px 0 0 -2px #fff,-60px -60px 0 -2px #c7a6ff;opacity:0}}
+
+body{margin:0;min-height:100vh;padding:28px 16px 50px;background:radial-gradient(circle at 15% 10%,#57213e 0,transparent 34%),radial-gradient(circle at 85% 85%,#38204e 0,transparent 38%),#130d1b;color:#fff1f5;font-family:Tahoma,Arial,sans-serif;text-align:center}
+main{width:min(760px,100%);margin:auto}
+.kicker{color:#ffc1d4;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(29px,7vw,48px);color:#ffd2df;margin:12px 0}
+.intro{color:#eacbd6;line-height:1.9}
+.gift-area{margin:35px auto 20px;min-height:300px;display:grid;place-items:center}
+.gift-button{border:0;background:none;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:16px;font:inherit}
+.gift{width:190px;height:155px;position:relative;filter:drop-shadow(0 15px 18px #0008);transition:transform .35s}
+.box{position:absolute;bottom:0;left:8px;width:174px;height:112px;background:linear-gradient(135deg,#ff8fb1,#c83d75);border-radius:9px 9px 15px 15px;border:2px solid #ffd0dd}
+.box:before{content:"";position:absolute;left:65px;top:0;width:40px;height:100%;background:#ffe0a6}
+.lid{position:absolute;top:27px;left:0;width:190px;height:36px;background:linear-gradient(135deg,#ffb2c8,#db5486);border:2px solid #ffd0dd;border-radius:8px;z-index:2;transition:transform .7s,top .7s}
+.bow{position:absolute;top:0;left:69px;width:52px;height:34px;z-index:3}
+.bow:before,.bow:after{content:"";position:absolute;width:30px;height:24px;border:8px solid #ffe0a6;border-radius:50% 50% 10% 50%;transform:rotate(25deg)}
+.bow:after{left:22px;transform:scaleX(-1) rotate(25deg)}
+.gift-button:hover .gift{transform:translateY(-5px) scale(1.03)}
+.hint{color:#ffd0dd;font-size:16px}
+.opened .lid{top:-55px;transform:rotate(-18deg) translateX(-18px)}
+.opened .gift{animation:pop .6s ease}
+@keyframes pop{50%{transform:scale(1.12)}}
+.content{display:none;opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.content.show{display:block;opacity:1;transform:none}
+.panel{position:relative;isolation:isolate;overflow:hidden;background:#211629ef;border:1px solid #8f526d;border-radius:24px;padding:24px;margin:18px auto;box-shadow:0 18px 55px #0005}
+.panel:before{content:"🌸　　 🌷　　 🌹　　 🌸　　 🌺　　 🌷　　 🌹";position:absolute;z-index:-1;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:space-around;text-align:center;font-size:clamp(24px,5vw,42px);line-height:2.8;letter-spacing:8px;opacity:.13;transform:rotate(-12deg) scale(1.15);pointer-events:none}
+.panel>*{position:relative;z-index:1}
+.note{font-size:17px;line-height:2.15;color:#fff0f4;margin:8px 0 22px}
+.photo-slot.has-image .end{color:#ffc1d4;font-size:16px;line-height:2;margin-top:24px}
+@media(max-width:500px){.gift-area{min-height:260px}.panel{padding:17px}</style>
+</head>
+<body>
+<main>
+  <div class="kicker">A SMALL SURPRISE FOR YOU ✨</div>
+  <h1>عندي الك هدية يا اميرتي 💗</h1>
+  <p class="intro">اضغطي على الصندوق وخلي المفاجاة تبدا</p>
+
+  <section class="gift-area" id="giftArea">
+    <button class="gift-button" id="openGift" aria-label="افتحي الهدية">
+      <div class="gift"><div class="box"></div><div class="lid"></div><div class="bow"></div></div>
+      <span class="hint">اضغطي هنا لفتح الهدية 🎁</span>
+    </button>
+  </section>
+
+  <div class="falling-layer" id="fallingLayer" aria-hidden="true"></div>
+  <section class="content" id="content">
+    <div class="panel">
+      <p class="note">يا حبيبتي ويا اغلى انسانة على قلبي كل سنة وانتي بخير يا روحي ويا رب تكون هالسنة بداية لكل شي حلو بحياتك بدي ياكي تعرفي إنك غالية كتير وان وجودك بيخليني اتمنى الأيام الحلوة أكتر يا رب تضل ضحكتك منورة وجهك وما تشوفي بحياتك غير الفرح وراحة البال</p>
+
+      <p class="note">يا اميرتي الله يحميكي ويحفظك لاهلك ويخليكي تاج فوق راسهم ووما يحرمهم من ضحكتك ولا من طيبة قلبك يا رب يبعد عنك كل تعب وكل زعل ويفتح بوجهك ابواب الخير والنجاح وتضلي دايما مع الناس اللي بتحبك وبتتمنى لك الخير</p>
+
+      <p class="note">مامي المدللة بتمنى تكون هالسنة مختلفة وحلوة وتحمل معها خبر اللقاء اللي ناطرينه من زمان ان شاء الله تكون السنة اللي منتلاقى فيها ونشوف بعض ونحكي ونضحك ونصنع ذكريات حلوة تضل معنا العمر كله يا رب يجمعنا على خير ويكتب النا الأيام اللي عم نتمناها</p>
+
+      <p class="note">وبدي قلك كمان إنك بتستاهلي كل الكلام الحلو وكل الاهتمام وكل لحظة فرح بتمنى تظلي قوية ومبسوطة وتوصلي لكل شي بتحلمي فيه وانا بتمنالك من قلبي سنة مليانة نجاح وطمأنينة ومفاجآت حلوة وتكون احلى من كل السنين اللي مضت</p>
+      <div class="end">كل سنة وانتي بخير يا حلوة القلب ❤️<br>يا رب تكون سنة لقانا وتتحقق فيها أمنياتك وتكون ايامك كلها فرح ومحبة وراحة بال</div>
+    </div>
+  </section>
+</main>
+<script>
+function celebrate(){
+  const layer=document.getElementById('fallingLayer');
+  layer.classList.add('active');
+  const flowers=['🌹','🌸','🌷','💮','🌺','✨','💗'];
+  for(let i=0;i<42;i++){
+    const item=document.createElement('span');
+    item.className='fall-item';
+    item.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+    item.style.left=(Math.random()*100)+'%';
+    item.style.animationDuration=(4+Math.random()*5)+'s';
+    item.style.animationDelay=(Math.random()*2)+'s';
+    item.style.setProperty('--drift',((Math.random()*180)-90)+'px');
+    item.style.setProperty('--spin',((Math.random()*720)-360)+'deg');
+    layer.appendChild(item);
+    setTimeout(()=>item.remove(),11500);
+  }
+  for(let i=0;i<7;i++){
+    setTimeout(()=>{
+      const spark=document.createElement('span');
+      spark.className='firework';
+      spark.style.left=(12+Math.random()*76)+'%';
+      spark.style.top=(12+Math.random()*45)+'%';
+      document.body.appendChild(spark);
+      setTimeout(()=>spark.remove(),1300);
+    },i*420);
+  }
+  setTimeout(()=>layer.classList.remove('active'),11000);
+}
+document.getElementById('openGift').addEventListener('click',()=>{
+  document.getElementById('giftArea').classList.add('opened');
+  celebrate();
+  const content=document.getElementById('content');
+  setTimeout(()=>{
+    content.classList.add('show');
+    content.scrollIntoView({behavior:'smooth',block:'start'});
+  },650);
+});
+</script>
+</body>
+</html>
